@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="ViceClips Studio — Clipea Shorts 100% Gratis" />
   <meta name="twitter:description" content="Crea Shorts y TikToks 1080x1920 gratis sin registro: cámara abajo, subtítulos IA y música." />
   <meta name="twitter:image" content="/static/og-banner.png" />
-  <link rel="stylesheet" href="/static/styles.css?v=57" />
+  <link rel="stylesheet" href="/static/styles.css?v=58" />
 </head>
 <body>
   <div id="maintenance-banner" class="update-notice-banner hidden" role="status" aria-live="polite">
@@ -96,7 +96,9 @@
 
         <div class="landing-cta-row">
           <button class="btn btn-hero-start" id="btn-start-free">⚡ Empezar a Clipear GRATIS</button>
-          <button class="btn btn-hero-donate" id="btn-hero-donate">💖 Donar / Patrocinar</button>
+          <button class="btn btn-hero-donate" id="btn-hero-live-kick">🔴 Directos Kick En Vivo</button>
+          <button class="btn btn-hero-donate" id="btn-hero-donate">💖 Donar</button>
+          <a class="btn btn-hero-donate" href="https://github.com/SRSONIC71/clipper" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">⭐ Código Gratis (GitHub)</a>
         </div>
 
         <div class="card showcase-priority-card">
@@ -165,7 +167,7 @@
           ⚖️ <strong>Esta página es de uso libre.</strong> No nos hacemos responsables del uso que le den ni de quién la utilice.
         </div>
 
-        <div class="storage-info-box">
+        <div class="storage-info-box" id="storage-info-box">
           <strong>💾 Límite de 1 GB por persona</strong>
           <p class="small muted" style="margin:6px 0 0; line-height:1.5;">
             Cada persona cuenta con <strong>1 GB de espacio</strong> para subir videos y guardar clips (cuando llegues a 1 GB tendrás que borrar clips o videos anteriores para seguir creando). Si quieres apoyar para ampliar el servidor:
@@ -217,7 +219,10 @@
               <div class="or-divider"><span>O PEGA UN ENLACE</span></div>
 
               <div class="magic-link-row no-sources" id="magic-link-row">
-                <input type="url" id="magic-url" placeholder="Pega enlace de Kick (incluso 🔴 EN DIRECTO), Twitch, VOD o TikTok..." />
+                <div class="magic-url-input-wrap">
+                  <input type="url" id="magic-url" placeholder="Pega enlace de Kick (incluso 🔴 EN DIRECTO), Twitch, VOD o TikTok..." />
+                  <button type="button" class="btn btn-xs btn-secondary" id="btn-paste-url" title="Pegar enlace del portapapeles">📋 Pegar</button>
+                </div>
                 <select id="magic-source-select" class="hidden">
                   <option value="">...o elige video ya subido</option>
                 </select>
@@ -230,6 +235,12 @@
                   <option value="8">8 Shorts (Stream)</option>
                   <option value="10">10 Shorts (Máx.)</option>
                 </select>
+              </div>
+              <div class="magic-quick-discover-bar" id="magic-quick-discover-bar">
+                <span class="small muted" style="font-weight:700;">¿Sin video a mano? Elige en 1 clic:</span>
+                <button type="button" class="chip" data-go-discover="live">🔴 Directos Kick En Vivo</button>
+                <button type="button" class="chip" data-go-discover="featured">🔥 Top Virales Hoy</button>
+                <button type="button" class="chip" data-go-discover="vods">📺 Streams Largos (VOD)</button>
               </div>
 
               <div id="magic-live-badge" class="magic-length-notice hidden" style="margin-bottom:6px;"></div>
@@ -1080,6 +1091,6 @@
       <button type="button" class="btn btn-xs btn-pink" onclick="switchTab('publish')">🎬 Clips Listos</button>
     </div>
   </footer>
-  <script src="/static/app.js?v=57"></script>
+  <script src="/static/app.js?v=58"></script>
 </body>
 </html>

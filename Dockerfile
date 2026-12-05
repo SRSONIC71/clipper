@@ -27,4 +27,7 @@ RUN mkdir -p workspace_data/sources workspace_data/exports workspace_data/thumbs
 ENV PORT=8765
 EXPOSE 8765
 
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=3)" || exit 1
+
 CMD ["sh", "-c", "uvicorn backend.app:app --host 0.0.0.0 --port ${PORT:-8765} --proxy-headers --forwarded-allow-ips='*'"]

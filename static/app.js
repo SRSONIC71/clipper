@@ -243,6 +243,11 @@ async function checkMaintenanceHeartbeat() {
     }
     const data = await res.json().catch(() => ({}));
     setMaintenanceBanner(Boolean(data && data.maintenance));
+    if (data && data.public_sessions === false) {
+      const qPill = $("#topbar-quota-pill");
+      if (qPill) qPill.innerHTML = `💻 <span>PC Local (Sin límite)</span>`;
+      $("#storage-info-box")?.classList.add("hidden");
+    }
   } catch (_) {
     setMaintenanceBanner(true);
   }
@@ -2670,6 +2675,36 @@ function bindEvents() {
   $$(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   if ($("#brand-home-btn")) $("#brand-home-btn").addEventListener("click", () => switchTab("home"));
   if ($("#btn-start-free")) $("#btn-start-free").addEventListener("click", () => switchTab("explore"));
+  const jumpDiscoverPreset = (preset) => {
+    switchTab("explore");
+    switchCreatorMode("discover");
+    const chips = $$("#kt-quick-chips .chip");
+    let target = chips[0];
+    if (preset === "live") {
+      target = chips.find((c) => c.dataset.ctype === "live") || target;
+    } else if (preset === "vods") {
+      target = chips.find((c) => c.dataset.ctype === "vods") || target;
+    }
+    target?.click();
+  };
+  $("#btn-hero-live-kick")?.addEventListener("click", () => jumpDiscoverPreset("live"));
+  $$("#magic-quick-discover-bar [data-go-discover]").forEach((btn) => {
+    btn.addEventListener("click", () => jumpDiscoverPreset(btn.dataset.goDiscover || "featured"));
+  });
+  $("#btn-paste-url")?.addEventListener("click", async () => {
+    const inp = $("#magic-url");
+    if (!inp) return;
+    try {
+      const txt = (await navigator.clipboard.readText()).trim();
+      if (!txt) return toast("Tu portapapeles está vacío; copia primero un link.", true);
+      inp.value = txt;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      toast("📋 Enlace pegado");
+    } catch (_) {
+      inp.focus();
+      toast("Pega el enlace aquí con Ctrl+V");
+    }
+  });
   $$("#creator-mode-tabs .creator-mode-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchCreatorMode(btn.dataset.creatorMode || "upload"));
   });

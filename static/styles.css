@@ -2122,6 +2122,29 @@ video:-moz-full-screen {
 .magic-link-row.no-sources {
   grid-template-columns: 1fr 136px;
 }
+.magic-url-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.magic-url-input-wrap input {
+  flex: 1;
+  min-width: 0;
+}
+.magic-url-input-wrap #btn-paste-url {
+  height: 46px;
+  padding: 0 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.magic-quick-discover-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 2px 2px;
+}
 .magic-link-row input,
 .magic-link-row select {
   height: 46px;
