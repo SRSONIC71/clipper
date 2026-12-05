@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.log
+.env
+workspace_data/
+rembg_cache/
+whisper_cache/
+u2net_cache/

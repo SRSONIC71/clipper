@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="vcBg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff5e1a"/>
+      <stop offset="55%" stop-color="#ff9f1c"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="vcCard" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#0b0d11"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#vcBg)"/>
+  <rect x="11" y="11" width="106" height="106" rx="22" fill="url(#vcCard)"/>
+  <!-- 9:16 vertical short frame -->
+  <rect x="38" y="21" width="52" height="86" rx="11" stroke="url(#vcBg)" stroke-width="5.5" fill="#171c26"/>
+  <!-- Play triangle -->
+  <path d="M56 50 L77 64 L56 78 Z" fill="#ffffff"/>
+  <!-- Spark/bolt accent -->
+  <path d="M98 20 L89 35 H97 L90 50 L107 31 H99 Z" fill="#10b981"/>
+</svg>

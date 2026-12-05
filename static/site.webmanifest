@@ -1,0 +1,26 @@
+{
+  "name": "ViceClips Studio — Clipea Shorts 100% Gratis",
+  "short_name": "ViceClips",
+  "description": "Convierte videos y directos de Kick o Twitch en Shorts, Reels y TikToks 1080x1920 con cámara abajo, subtítulos IA y música gratis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080912",
+  "theme_color": "#ff2e93",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

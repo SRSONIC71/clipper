@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViceClips Studio — Clipea Shorts, TikToks y Reels 100% Gratis</title>
+  <meta name="description" content="Convierte tus videos (.mp4) o clips de Kick y Twitch en Shorts, TikToks y Reels 1080x1920 gratis y sin registro: cámara abajo automática, subtítulos con IA, música sin copyright y miniaturas." />
+  <meta name="keywords" content="clipear videos gratis, hacer shorts tiktok reels, editor clips twitch kick, subtitulos ia gratis, viceclips studio, convertir video horizontal a vertical" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ff6b1a" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ViceClips Studio" />
+  <meta property="og:title" content="ViceClips Studio — Clipea Shorts, TikToks y Reels 100% Gratis" />
+  <meta property="og:description" content="Sube tu .mp4 o pega links de Kick y Twitch: la IA pone cámara abajo, subtítulos, música sin copy y miniatura 1080x1920 en 1 clic." />
+  <meta property="og:image" content="/static/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ViceClips Studio — Clipea Shorts 100% Gratis" />
+  <meta name="twitter:description" content="Crea Shorts y TikToks 1080x1920 gratis sin registro: cámara abajo, subtítulos IA y música." />
+  <meta name="twitter:image" content="/static/og-banner.png" />
+  <link rel="stylesheet" href="/static/styles.css?v=57" />
+</head>
+<body>
+  <div id="maintenance-banner" class="update-notice-banner hidden" role="status" aria-live="polite">
+    <span class="update-notice-badge">🛠️ ACTUALIZANDO LA WEB</span>
+    <span>Ahora mismo trabajamos en actualizaciones, hay una probabilidad de que falle la web mientras se está actualizando.</span>
+  </div>
+  <header class="topbar">
+    <div class="brand" id="brand-home-btn" style="cursor:pointer;" title="Ir al inicio">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 128 128" width="40" height="40" fill="none">
+          <defs>
+            <linearGradient id="vcNavGrad" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff5e1a"/>
+              <stop offset="55%" stop-color="#ff9f1c"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#vcNavGrad)"/>
+          <rect x="12" y="12" width="104" height="104" rx="22" fill="#0b0d11"/>
+          <rect x="38" y="22" width="52" height="84" rx="11" stroke="url(#vcNavGrad)" stroke-width="6" fill="#171c26"/>
+          <path d="M56 50 L77 64 L56 78 Z" fill="#ffffff"/>
+          <circle cx="96" cy="30" r="8" fill="#10b981"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">VICECLIPS STUDIO</div>
+        <div class="brand-sub">Shorts, TikTok y Reels 9:16 • Gratis</div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-tab="home">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        Inicio
+      </button>
+      <button class="nav-btn" data-tab="explore">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Crear Clips
+      </button>
+      <button class="nav-btn" data-tab="publish">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg>
+        Mis Clips <span id="exports-count" class="pill-count">0</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right-tools">
+      <button type="button" id="topbar-quota-pill" class="topbar-quota-pill" title="Espacio usado en tu sesión privada (1 GB máximo)">
+        💾 <span id="topbar-quota-text">0 / 1024 MB</span>
+      </button>
+      <div class="site-volume-ctrl" title="Volumen de la web (evita audio demasiado alto)">
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-site-mute" style="padding:4px 7px;" aria-label="Silenciar o activar volumen">🔊</button>
+        <input type="range" id="site-volume-slider" min="0" max="100" step="5" value="30" />
+        <span id="site-volume-pct" class="small muted" style="min-width:34px; text-align:right; font-weight:700;">30%</span>
+      </div>
+      <button class="btn btn-sm btn-donate" id="btn-open-donate" title="Apoya el proyecto o patrocina el servidor">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9.5-9A5.4 5.4 0 0 1 12 5.6 5.4 5.4 0 0 1 21.5 12C19 16.5 12 21 12 21z"/></svg>
+        Donar
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="server-saturation-banner" class="server-banner hidden" role="alert"></div>
+    <!-- TAB 0: HOME / EXAMPLES PAGE (real showcase first so visitors see the final result right away) -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="landing-hero compact-hero">
+        <div class="landing-badge">✨ 100% GRATIS • SIN REGISTRO • PARA CREADORES Y STREAMERS</div>
+        <h1 class="landing-title">VICECLIPS <span>STUDIO</span></h1>
+        <p class="landing-subtitle">
+          Convierte cualquier video (<strong>.mp4 hasta 1 GB</strong>) o clips de <strong>Kick, Twitch o TikTok</strong> en Shorts, TikToks y Reels 1080×1920 en 1 clic.
+        </p>
+
+        <div class="landing-cta-row">
+          <button class="btn btn-hero-start" id="btn-start-free">⚡ Empezar a Clipear GRATIS</button>
+          <button class="btn btn-hero-donate" id="btn-hero-donate">💖 Donar / Patrocinar</button>
+        </div>
+
+        <div class="card showcase-priority-card">
+          <div class="card-header" style="margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-size:18px;">🔥 Así Terminan Tus Shorts en 1080×1920 (Ejemplos Reales)</h2>
+            <span class="badge-pink">Cámara Abajo • Subs Grandes • 9:16</span>
+          </div>
+          <p class="small muted" style="margin:0 0 12px;">
+            Mira cómo quedan terminados los Shorts editados con ViceClips Studio (ElXokas, IlloJuan, Kai Cenat y Rakai, IShowSpeed). Pulsa <strong>📱 Ver 9:16</strong> para verlos en grande:
+          </p>
+          <div id="home-showcase-grid" class="showcase-grid">
+            <div class="empty-state">Cargando ejemplos editados en 1080×1920...</div>
+          </div>
+        </div>
+
+        <div class="hero-trust-pills" style="margin-top:20px;">
+          <span class="trust-pill">✅ Sin marca forzada</span>
+          <span class="trust-pill">🎙 Subtítulos automáticos IA</span>
+          <span class="trust-pill">📱 Listo en 1080×1920</span>
+          <span class="trust-pill">💾 1 GB gratis por sesión</span>
+        </div>
+
+        <div class="how-steps-grid">
+          <div class="how-step-card">
+            <span class="how-step-num">1</span>
+            <div>
+              <strong>Sube tu video o pega un link</strong>
+              <p>Arrastra tu <code>.mp4</code> o elige clips virales de Kick y Twitch.</p>
+            </div>
+          </div>
+          <div class="how-step-card">
+            <span class="how-step-num">2</span>
+            <div>
+              <strong>La IA edita en 1080×1920</strong>
+              <p>Encuadra webcam o IRL difuminado, crea subtítulos y añade música.</p>
+            </div>
+          </div>
+          <div class="how-step-card">
+            <span class="how-step-num">3</span>
+            <div>
+              <strong>Edita si falta algo y descarga</strong>
+              <p>Retoca texto o duración en 1 clic y descarga en máxima calidad.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-features">
+          <div class="landing-feat-card">
+            <div class="feat-icon">📷</div>
+            <h3>Streamer Abajo Automático</h3>
+            <p>Detecta tu webcam o la del streamer y la encuadra abajo en <code>1080×1920</code> debajo del gameplay.</p>
+          </div>
+          <div class="landing-feat-card">
+            <div class="feat-icon">🔥</div>
+            <h3>Subtítulos + Música sin Copy</h3>
+            <p>Frases virales palabra por palabra y beat de fondo automático a bajo volumen si el clip no trae música.</p>
+          </div>
+          <div class="landing-feat-card">
+            <div class="feat-icon">🎨</div>
+            <h3>Miniaturas IA + Títulos</h3>
+            <p>Recorta la silueta del streamer con IA y genera portadas, títulos y hashtags listos para publicar.</p>
+          </div>
+        </div>
+
+        <div class="disclaimer-banner" role="note" style="margin-top:20px;">
+          ⚖️ <strong>Esta página es de uso libre.</strong> No nos hacemos responsables del uso que le den ni de quién la utilice.
+        </div>
+
+        <div class="storage-info-box">
+          <strong>💾 Límite de 1 GB por persona</strong>
+          <p class="small muted" style="margin:6px 0 0; line-height:1.5;">
+            Cada persona cuenta con <strong>1 GB de espacio</strong> para subir videos y guardar clips (cuando llegues a 1 GB tendrás que borrar clips o videos anteriores para seguir creando). Si quieres apoyar para ampliar el servidor:
+            <a href="https://paypal.me/SRS71" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); font-weight:700; text-decoration:underline;">💖 Apoyar en PayPal</a>
+          </p>
+        </div>
+
+        <p class="muted small" style="margin-top:14px;">
+          🔐 Privacidad: Cada usuario navega en su propia sesión privada y temporal.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 1: CREAR CLIPS (PRIMARY WORKSPACE) -->
+    <section id="tab-explore" class="tab-panel">
+      <div class="magic-studio-split">
+        <div class="magic-studio-left">
+          <div class="creator-mode-tabs" id="creator-mode-tabs" role="tablist">
+            <button type="button" class="creator-mode-tab active" data-creator-mode="upload" role="tab" aria-selected="true">
+              📁 Subir Video / Link
+            </button>
+            <button type="button" class="creator-mode-tab" data-creator-mode="discover" role="tab" aria-selected="false">
+              🔥 Buscar Clips Virales (Kick / Twitch)
+            </button>
+          </div>
+
+          <!-- PANE A: UPLOAD / PASTE URL -->
+          <div id="creator-pane-upload" class="card magic-hero-card creator-pane-card">
+            <div class="card-header" style="margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+              <h2 class="magic-hero-title">⚡ Crea Shorts en 2 Pasos (100% Fácil y Gratis)</h2>
+              <span class="badge-pink" style="font-size:12px; padding:4px 10px;">Sin registro • 1080×1920</span>
+            </div>
+
+            <div id="magic-lock-banner" class="magic-lock-banner hidden">
+              <span>🔒 <strong>Opciones bloqueadas mientras se edita.</strong> Para cambiar algún ajuste debes cancelar esta edición y empezar de nuevo.</span>
+              <button type="button" class="btn btn-xs btn-danger-soft" id="btn-magic-cancel-lock">✕ Cancelar Edición</button>
+            </div>
+
+            <input type="file" id="local-video-input" accept=".mp4,.mov,.mkv,.webm,.avi,.m4v" hidden />
+            <form id="magic-clip-form" class="magic-form-stack">
+              <label for="local-video-input" id="btn-magic-upload-label" class="upload-dropzone" title="Haz clic o arrastra un video de tu PC o celular">
+                <svg class="upload-drop-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+                <div class="upload-drop-title">Arrastra tu <code>.mp4</code> aquí o haz clic para subir</div>
+                <div class="upload-drop-sub">(Máx. 1 GB • .mp4, .mov, .mkv, .webm)</div>
+              </label>
+
+              <div class="or-divider"><span>O PEGA UN ENLACE</span></div>
+
+              <div class="magic-link-row no-sources" id="magic-link-row">
+                <input type="url" id="magic-url" placeholder="Pega enlace de Kick (incluso 🔴 EN DIRECTO), Twitch, VOD o TikTok..." />
+                <select id="magic-source-select" class="hidden">
+                  <option value="">...o elige video ya subido</option>
+                </select>
+                <select id="magic-num-clips" title="Cantidad de Shorts">
+                  <option value="1">1 Short</option>
+                  <option value="2" selected>2 Shorts</option>
+                  <option value="3">3 Shorts</option>
+                  <option value="4">4 Shorts</option>
+                  <option value="6">6 Shorts</option>
+                  <option value="8">8 Shorts (Stream)</option>
+                  <option value="10">10 Shorts (Máx.)</option>
+                </select>
+              </div>
+
+              <div id="magic-live-badge" class="magic-length-notice hidden" style="margin-bottom:6px;"></div>
+              <div id="magic-vod-range-row" class="magic-vod-range-row hidden">
+                <span class="small" style="font-weight:700; color:#fed7aa;">📺 Stream largo / en directo (opcional: tramo en minutos):</span>
+                <input type="number" id="magic-vod-start-min" min="0" step="1" placeholder="Desde min (ej. 30)" style="width:155px; height:36px;" />
+                <input type="number" id="magic-vod-end-min" min="1" step="1" placeholder="Hasta min (ej. 90)" style="width:155px; height:36px;" />
+                <button type="button" class="btn btn-xs btn-secondary hidden" id="btn-live-last30">🕒 Últimos 30 min</button>
+                <button type="button" class="btn btn-xs btn-secondary hidden" id="btn-live-all">📺 Todo lo emitido</button>
+                <span class="small muted">Vacío = busca picos más virales del stream</span>
+              </div>
+              <div id="magic-length-notice" class="magic-length-notice hidden"></div>
+
+              <div class="magic-action-row">
+                <div class="magic-preset-row" id="magic-preset-chips">
+                  <span class="small" style="font-weight:800; color:#e5e7eb;">Estilo:</span>
+                  <button type="button" class="chip active" data-preset="viral">✨ Automático Viral</button>
+                  <button type="button" class="chip" data-preset="gamer">🎮 Gamer + Subs Grandes</button>
+                  <button type="button" class="chip" data-preset="irl">🎙 IRL / Podcast</button>
+                  <button type="button" class="chip" data-preset="clean">📱 Limpio 9:16</button>
+                </div>
+                <button type="submit" class="btn btn-primary btn-magic-go" id="btn-magic-clip">
+                  <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                  Crear Shorts
+                </button>
+              </div>
+            </form>
+
+            <details id="magic-advanced-details" class="magic-advanced">
+              <summary>⚙️ Opciones avanzadas (tamaños, título, música, duración, marca...) — Opcional</summary>
+              <div class="magic-prefs-grid">
+                <label class="magic-pref-item">
+                  <span>© Tu Marca de Agua</span>
+                  <input type="text" id="magic-watermark" value="@ViceClipsrs" placeholder="@TuMarca" title="Marca de agua" style="height:38px;" />
+                </label>
+                <label class="magic-pref-item">
+                  <span>🎮 ¿Es de GTA 6?</span>
+                  <select id="magic-is-gta6">
+                    <option value="0" selected>🌐 No (Otro juego, IRL, Stream)</option>
+                    <option value="1">🌴 Sí, es de GTA 6</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>📝 Tipo de Títulos</span>
+                  <select id="magic-title-style">
+                    <option value="viral" selected>🔥 Virales / Llamativos</option>
+                    <option value="historia">📖 Historias / Anécdotas</option>
+                    <option value="gracioso">😂 Graciosos / Meme</option>
+                    <option value="epico">⚡ Épicos / Gamer</option>
+                    <option value="pregunta">🎯 Pregunta / Debate</option>
+                    <option value="informativo">📰 Informativos / Directos</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>🎵 Canciones / Música</span>
+                  <select id="magic-music-mode">
+                    <option value="auto_smart" selected>🤖 Automática (solo si falta)</option>
+                    <option value="auto_always">🔥 Automática siempre (sin copy)</option>
+                    <option value="manual">🎵 Manual (elegir o subir canción)</option>
+                    <option value="none">🔇 Sin música extra</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>🔊 Volumen Música</span>
+                  <select id="magic-music-volume">
+                    <option value="0.14" selected>Suave (14%)</option>
+                    <option value="0.24">Medio (24%)</option>
+                    <option value="0.36">Fuerte (36%)</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>⏱ Duración Short</span>
+                  <select id="magic-clip-dur">
+                    <option value="15">15 seg (Corto)</option>
+                    <option value="24" selected>24 seg (Ideal)</option>
+                    <option value="35">35 seg</option>
+                    <option value="45">45 seg</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>📷 Cámara</span>
+                  <select id="magic-cam-mode">
+                    <option value="auto_bottom" selected>📷 Automática (IRL difuminado / Gamer cámara abajo)</option>
+                    <option value="gameplay_only">🎮 Solo centro difuminado</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>💬 Subtítulos</span>
+                  <select id="magic-subs-enabled">
+                    <option value="auto" selected>✨ Automático (solo si no tiene subtítulos)</option>
+                    <option value="always">🎙 Poner siempre</option>
+                    <option value="0">🚫 Sin subtítulos</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>🔤 Tamaño Subtítulos</span>
+                  <select id="magic-sub-size">
+                    <option value="74">Normal (74)</option>
+                    <option value="96" selected>Grande Viral (96)</option>
+                    <option value="114">Extra Grande (114)</option>
+                    <option value="132">Gigante (132)</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>🏷 Tamaño Título</span>
+                  <select id="magic-hook-size">
+                    <option value="42">Pequeño (42)</option>
+                    <option value="56" selected>Normal (56)</option>
+                    <option value="72">Grande (72)</option>
+                    <option value="0">🚫 Sin título arriba</option>
+                  </select>
+                </label>
+                <label class="magic-pref-item">
+                  <span>© Tamaño Marca (@)</span>
+                  <select id="magic-watermark-size">
+                    <option value="24">Discreta (24)</option>
+                    <option value="32" selected>Normal (32)</option>
+                    <option value="44">Grande (44)</option>
+                  </select>
+                </label>
+              </div>
+              <div id="magic-manual-music-row" class="magic-manual-music hidden">
+                <span class="small" style="font-weight:700; color:var(--cyan);">🎵 Canción manual:</span>
+                <select id="magic-music-select" style="flex:1; min-width:200px;">
+                  <option value="">Beat Viral sin Copyright (Por defecto)</option>
+                </select>
+                <label class="btn btn-sm btn-secondary" style="cursor:pointer;">
+                  📁 Subir tu canción (.mp3 / .wav)
+                  <input type="file" id="magic-music-upload-input" accept=".mp3,.wav,.m4a,.ogg" hidden />
+                </label>
+                <span id="magic-music-upload-status" class="small muted"></span>
+              </div>
+            </details>
+
+            <div id="user-quota-bar" class="quota-bar-wrap"></div>
+            <div id="magic-upload-status" class="magic-upload-status hidden"></div>
+            <div id="magic-uploaded-chips" class="magic-uploaded-chips hidden"></div>
+            <div id="magic-job-status" class="magic-job-status hidden"></div>
+          </div>
+
+          <!-- PANE B: DISCOVER TOP VIEWED KICK / TWITCH CLIPS & VODS -->
+          <div id="creator-pane-discover" class="hidden">
+            <div id="kick-twitch-card" class="card creator-pane-card" style="border-color: rgba(255, 255, 255, 0.14);">
+              <div class="card-header" style="margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+                <h2 style="font-size:17px;">🔥 Clips Virales con Más Visitas (Kick / Twitch)</h2>
+                <span class="badge-cyan">Pasa y Edita al Instante</span>
+              </div>
+              <p class="small muted" style="margin:0 0 10px; line-height:1.45;">
+                Elige un clip popular o busca cualquier streamer de <strong>Kick</strong> o <strong>Twitch</strong>. Pulsa <strong>⚡ Clipear 9:16</strong> para enviarlo directo al creador.
+              </p>
+              <form id="kt-discover-form" class="search-row" style="flex-wrap:wrap;">
+                <select id="kt-platform" style="width:130px;">
+                  <option value="kick" selected>🟢 Kick</option>
+                  <option value="twitch">🟣 Twitch</option>
+                </select>
+                <select id="kt-content-type" style="width:205px;" title="Buscar clips cortos, directos en vivo o repeticiones">
+                  <option value="clips" selected>🎬 Clips Cortos</option>
+                  <option value="live">🔴 En Directo Ahora (Kick)</option>
+                  <option value="vods">📺 Streams Largos (VOD)</option>
+                </select>
+                <input type="text" id="kt-channel" placeholder="Canal/streamer (ej. westcol, ibai, auronplay... o vacío)" style="flex:1; min-width:200px;" />
+                <select id="kt-range" style="width:125px;">
+                  <option value="day">Hoy (24h)</option>
+                  <option value="week" selected>Semana</option>
+                  <option value="month">Mes</option>
+                </select>
+                <button type="submit" class="btn btn-primary" id="btn-kt-search">🔍 Buscar</button>
+              </form>
+              <div class="chip-row" id="kt-quick-chips" style="margin-top:8px;">
+                <button type="button" class="chip active" data-plat="featured" data-ctype="clips" data-ch="">🏆 Top Más Vistos (Kick + Twitch)</button>
+                <button type="button" class="chip" data-plat="kick" data-ctype="live" data-ch="">🔴 En Directo Ahora (Kick)</button>
+                <button type="button" class="chip" data-plat="kick" data-ctype="clips" data-ch="">🟢 Kick Top Visitas</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="clips" data-ch="">🟣 Twitch Top Visitas</button>
+                <button type="button" class="chip" data-plat="kick" data-ctype="vods" data-ch="westcol">📺 Kick Directos Largos</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="vods" data-ch="elxokas">📺 Twitch Directos Largos</button>
+                <button type="button" class="chip" data-plat="kick" data-ctype="clips" data-ch="westcol">🟢 westcol</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="clips" data-ch="ibai">🟣 ibai</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="clips" data-ch="kaicenat">🟣 kaicenat</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="clips" data-ch="auronplay">🟣 auronplay</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="clips" data-ch="illojuan">🟣 illojuan</button>
+                <button type="button" class="chip" data-plat="twitch" data-ctype="clips" data-ch="ishowspeed">🟣 ishowspeed</button>
+              </div>
+              <div id="kt-results" class="kt-results">
+                <div class="empty-state">Cargando clips virales con más visitas de Kick y Twitch...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="magic-studio-right">
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <span class="small" style="font-weight:800; color:#f4f6f9;">Así se verá tu Short (9:16)</span>
+            <span class="badge-live"><span class="live-dot"></span> En vivo</span>
+          </div>
+          <div class="safe-zone-bar" id="studio-sz-bar" title="Guía visual de botones en TikTok/Reels/Shorts">
+            <button type="button" class="safe-zone-btn active" data-sz="off">Sin guía</button>
+            <button type="button" class="safe-zone-btn" data-sz="tiktok">TikTok</button>
+            <button type="button" class="safe-zone-btn" data-sz="reels">Reels</button>
+            <button type="button" class="safe-zone-btn" data-sz="shorts">Shorts</button>
+          </div>
+          <div class="studio-cam-bar" id="studio-cam-bar">
+            <span id="studio-cam-status" class="studio-cam-status">📷 Cámara: Automática</span>
+            <button type="button" class="btn btn-xs studio-cam-toggle is-on" id="btn-studio-cam-toggle" title="Activa o desactiva la cámara del streamer abajo">
+              ✓ Poner cámara abajo
+            </button>
+          </div>
+          <div class="nle-phone-frame large-preview">
+            <div class="phone-notch-pill" aria-hidden="true"></div>
+            <video id="studio-phone-video" class="nle-phone-video hidden" muted loop playsinline></video>
+            <div id="studio-phone-mock" class="nle-phone-mock">
+              <div class="nle-mock-hook" id="studio-mock-hook">¡MIRA ESTO EN DIRECTO!</div>
+              <div class="nle-mock-mid" id="studio-mock-mid">
+                <strong style="color:#fff; display:block; margin-bottom:5px; font-size:13px;">🎥 Video + Zoom IA 1080×1920</strong>
+                <span id="studio-mock-cam-label">Sigue a la persona importante o pone tu webcam abajo</span>
+              </div>
+              <div class="nle-mock-sub" id="studio-mock-sub">SUBTÍTULOS GRANDES<br/>PALABRA A PALABRA</div>
+              <div class="nle-mock-cam hidden" id="studio-mock-cam">
+                <canvas id="studio-cam-canvas" class="studio-cam-canvas hidden" width="240" height="148"></canvas>
+                <span id="studio-mock-cam-text">📷 WEBCAM ABAJO</span>
+              </div>
+              <div class="nle-mock-wm" id="studio-mock-wm">@ViceClipsrs</div>
+            </div>
+            <div id="studio-safe-zone-overlay" class="safe-zone-overlay hidden" data-sz-label="ZONA SEGURA">
+              <div class="sz-right"></div>
+              <div class="sz-bottom"></div>
+            </div>
+          </div>
+          <div class="nle-mock-meta" id="studio-mock-meta">⏱ 24s • 🎵 Música Auto 14% • 2 Shorts</div>
+        </aside>
+      </div>
+
+      <details id="extra-tools-details" class="magic-advanced" style="margin-top:16px;">
+        <summary>🛠 Herramientas extra (Descargar MP3/MP4 directo, Multi-Stream en vivo o Biblioteca)</summary>
+        <div class="explore-grid" style="margin-top:12px;">
+          <div class="card">
+            <div class="card-header">
+              <h2>🔗 Descargar Link de Stream / Video</h2>
+              <span class="badge-cyan">Twitch / Kick / TikTok</span>
+            </div>
+            <p class="muted">Pega un enlace de <strong>Twitch, Kick, TikTok, Instagram, X o MP4 directo</strong> para descargarlo o sacarlo en MP3.</p>
+
+            <form id="url-import-form" class="url-row">
+              <input type="url" id="direct-url-input" placeholder="Pega un link (Twitch, Kick, TikTok, Instagram, X, MP4...)" />
+              <select id="direct-url-quality" style="width:140px;">
+                <option value="1080" selected>MP4 1080p</option>
+                <option value="720">MP4 720p</option>
+                <option value="best">Máxima MP4</option>
+                <option value="audio">Solo Audio MP3</option>
+              </select>
+              <button type="submit" class="btn btn-cyan">⬇ Descargar</button>
+            </form>
+
+            <div id="link-download-result" class="hidden" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--cyan); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="side-col">
+            <div class="card">
+              <div class="card-header">
+                <h2>Capturar Multi-Stream en Vivo</h2>
+                <span class="badge-cyan">Twitch / Kick / Vivo</span>
+              </div>
+              <p class="muted small">Pega varios links de streams (1 por línea) para grabarlos al mismo tiempo y sacar clips.</p>
+              <textarea id="multi-stream-urls" rows="3" placeholder="https://www.twitch.tv/canal1&#10;https://kick.com/canal2"></textarea>
+              <div class="row-2" style="margin-top:8px;">
+                <div>
+                  <label class="small muted">Segundos a capturar</label>
+                  <input type="number" id="multi-stream-sec" min="15" max="300" value="45" />
+                </div>
+                <button class="btn btn-sm btn-pink" id="btn-capture-streams" style="align-self:end;">🔴 Capturar Streams</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Subir Video de tu PC</h2>
+                <span class="badge-pink">Local</span>
+              </div>
+              <label for="local-video-input" class="dropzone" id="dropzone">
+                <div class="drop-icon">🎬</div>
+                <div class="drop-title">Haz clic aquí para subir tu video</div>
+                <div class="muted">MP4, MOV, MKV, WEBM</div>
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Tu Biblioteca</h2>
+                <button class="btn-icon" id="btn-refresh-lib" title="Actualizar">↻</button>
+              </div>
+              <div id="source-library" class="library-list">
+                <div class="empty-state">Todavía no has importado videos.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 2: EDITOR & CLIPPER -->
+    <section id="tab-editor" class="tab-panel">
+      <div class="editor-layout">
+        <!-- LEFT/CENTER: PLAYER & TIMELINE -->
+        <div class="editor-stage">
+          <div class="stage-toolbar" style="flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-editor-back">← Volver a Clips Listos</button>
+              <div class="stage-file-info">
+                <span class="dot-live"></span>
+                <span id="active-video-name">Ningún clip seleccionado</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div class="safe-zone-bar" id="editor-sz-bar" title="Zonas seguras (solo vista previa)">
+                <button type="button" class="safe-zone-btn active" data-sz="off">Sin guía</button>
+                <button type="button" class="safe-zone-btn" data-sz="tiktok">TikTok</button>
+                <button type="button" class="safe-zone-btn" data-sz="reels">Reels</button>
+                <button type="button" class="safe-zone-btn" data-sz="shorts">Shorts</button>
+              </div>
+              <div class="view-switch">
+                <button class="seg-btn active" data-preview="vertical">Vista Vertical (Short)</button>
+                <button class="seg-btn" data-preview="original">Video Original</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-viewport">
+            <!-- 9:16 Live Preview Frame -->
+            <div id="preview-916-box" class="preview-916 mode-blur_center">
+              <video id="bg-blur-video" class="bg-blur-video" muted playsinline></video>
+              <div class="cam-preview-wrap">
+                <canvas id="cam-preview-canvas" width="290" height="188"></canvas>
+              </div>
+              <div class="fg-video-wrap">
+                <video id="main-video" class="main-video" playsinline></video>
+              </div>
+              <div class="secondary-video-wrap">
+                <video id="secondary-video" class="secondary-video" muted loop playsinline></video>
+              </div>
+
+              <div id="overlay-hook" class="overlay-hook hidden"></div>
+              <div id="overlay-sub" class="overlay-sub hidden"></div>
+              <div id="overlay-watermark" class="overlay-watermark hidden"></div>
+              <div id="editor-safe-zone-overlay" class="safe-zone-overlay hidden" data-sz-label="ZONA SEGURA">
+                <div class="sz-right"></div>
+                <div class="sz-bottom"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transport & Timeline -->
+          <div class="timeline-card">
+            <div class="transport-row">
+              <div class="transport-left">
+                <button class="btn btn-sm btn-primary" id="btn-play">▶ Reproducir</button>
+                <button class="btn btn-sm btn-secondary" id="btn-back5">-5s</button>
+                <button class="btn btn-sm btn-secondary" id="btn-fwd5">+5s</button>
+                <label class="toggle-inline" style="font-weight:700; color:#eef2ff;">
+                  <input type="checkbox" id="chk-loop-clip" checked />
+                  <span>Repetir tramo</span>
+                </label>
+              </div>
+              <div class="timecode-readout">
+                <span id="cur-time-txt">00:00.0</span> / <span id="dur-time-txt">00:00.0</span>
+              </div>
+              <div class="transport-right">
+                <button class="btn btn-sm btn-cyan" id="btn-set-in" title="Marcar dónde empieza el clip">[ Empieza aquí</button>
+                <button class="btn btn-sm btn-pink" id="btn-set-out" title="Marcar dónde termina el clip">Termina aquí ]</button>
+              </div>
+            </div>
+
+            <div class="nle-timeline" id="scrubber-wrap">
+              <div class="nle-ruler" id="nle-ruler" title="Haz clic o arrastra para mover el cabezal"></div>
+              <div class="nle-tracks" id="nle-tracks">
+                <div class="scrubber-playhead nle-playhead" id="scrubber-playhead"></div>
+
+                <div class="nle-track-row">
+                  <button type="button" class="nle-track-label nle-track-btn" data-nle-focus="title" title="Editar título arriba y marca">🏷️ Título</button>
+                  <div class="nle-track-lane" id="nle-title-lane">
+                    <div class="nle-title-bar" id="nle-title-bar" title="Clic para editar título o marca">🏷️ Sin título arriba</div>
+                  </div>
+                </div>
+
+                <div class="nle-track-row">
+                  <button type="button" class="nle-track-label nle-track-btn" data-nle-focus="cam" title="Cambiar webcam del streamer o encuadre">📷 Cámara</button>
+                  <div class="nle-track-lane" id="nle-cam-lane">
+                    <div class="nle-cam-bar" id="nle-cam-bar" title="Clic para poner, quitar o mover cámara">📷 Blur Centro (Sin cam)</div>
+                  </div>
+                </div>
+
+                <div class="nle-track-row">
+                  <button type="button" class="nle-track-label nle-track-btn" data-nle-focus="video" title="Recortar inicio y fin del clip">🎬 Video</button>
+                  <div class="nle-track-lane" id="nle-video-lane">
+                    <div class="scrubber-selection nle-clip-clipping" id="scrubber-selection">
+                      <span class="nle-handle nle-handle-l" id="nle-handle-start" title="Arrastra para ajustar inicio"></span>
+                      <span class="nle-clip-tag" id="nle-clip-tag">Short</span>
+                      <span class="nle-handle nle-handle-r" id="nle-handle-end" title="Arrastra para ajustar final"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nle-track-row">
+                  <button type="button" class="nle-track-label nle-track-btn" data-nle-focus="sub" title="Editar, mover o añadir subtítulos">💬 Subs</button>
+                  <div class="nle-track-lane" id="nle-subs-lane" title="Clic en un subtítulo para editar o arrástralo para mover su tiempo"></div>
+                </div>
+
+                <div class="nle-track-row">
+                  <button type="button" class="nle-track-label nle-track-btn" data-nle-focus="music" title="Cambiar o quitar música">🎵 Música</button>
+                  <div class="nle-track-lane" id="nle-music-lane">
+                    <div class="nle-music-bar" id="nle-music-bar" title="Clic para cambiar música o volumen">🎵 Audio / Beat</div>
+                  </div>
+                </div>
+              </div>
+              <div class="nle-quick-bar" id="nle-quick-bar"></div>
+              <input type="range" id="seek-slider" class="sr-only-range" min="0" max="100" step="0.05" value="0" />
+            </div>
+
+            <div class="range-inputs-row">
+              <div class="field-inline">
+                <label style="font-weight:700; color:#eef2ff;">Empieza (seg)</label>
+                <input type="number" id="clip-start" min="0" step="0.1" value="0" />
+              </div>
+              <div class="field-inline">
+                <label style="font-weight:700; color:#eef2ff;">Termina (seg)</label>
+                <input type="number" id="clip-end" min="1" step="0.1" value="15" />
+              </div>
+              <div class="clip-len-badge">
+                Duración: <strong id="clip-len-val">15.0s</strong>
+              </div>
+            </div>
+
+            <details class="magic-advanced" style="margin-top:8px;">
+              <summary>🛠 Herramientas extra de recorte y varios clips (Opcional)</summary>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                <button class="btn btn-sm btn-pink" id="btn-smart-detect">🧠 Buscar Mejores Momentos</button>
+                <button class="btn btn-sm btn-secondary" id="btn-auto-detect">✨ Detectar Escenas</button>
+                <button class="btn btn-sm btn-cyan" id="btn-add-queue">+ Guardar en Cola</button>
+              </div>
+              <div class="queue-strip" id="clip-queue" style="margin-top:10px;">
+                <span class="muted small">Sin tramos en cola.</span>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- RIGHT: EDIT CONTROLS -->
+        <aside class="editor-inspector card">
+          <div style="font-size:15px; font-weight:800; color:#fff; margin-bottom:10px;">✏️ Edita lo que le falte a tu clip</div>
+          <div id="editor-action-status" class="magic-job-status hidden" style="margin-bottom:10px;"></div>
+          <div class="inspector-tabs">
+            <button class="insp-tab active" data-pane="framing">1. Encuadre</button>
+            <button class="insp-tab" data-pane="text">2. Título y Subtítulos</button>
+            <button class="insp-tab" data-pane="audio">3. Música y Voz</button>
+            <button class="insp-tab" data-pane="export">4. Calidad y Cola</button>
+          </div>
+
+          <!-- PANE: FRAMING & COLOR -->
+          <div class="insp-pane active" id="pane-framing">
+            <label class="section-label">¿Cómo quieres que se vea en vertical?</label>
+            <div class="mode-cards" style="grid-template-columns: repeat(2, 1fr);">
+              <button class="mode-card active" data-framing="blur_center">
+                <strong>Blur Centro (Recomendado)</strong>
+                <span>Se ve entero + fondo borroso</span>
+              </button>
+              <button class="mode-card" data-framing="crop_fill">
+                <strong>Pantalla Llena (Zoom)</strong>
+                <span>Recorta para llenar todo</span>
+              </button>
+              <button class="mode-card" data-framing="split_cinema">
+                <strong>Modo Cine</strong>
+                <span>Más espacio arriba para texto</span>
+              </button>
+              <button class="mode-card" data-framing="dual_split">
+                <strong>2 Videos (Arriba/Abajo)</strong>
+                <span>Combina 2 clips a la vez</span>
+              </button>
+              <button class="mode-card" data-framing="blur_fit">
+                <strong>🖥 Entero Sin Recorte</strong>
+                <span>Conserva bordes y subs propios</span>
+              </button>
+              <button class="mode-card" data-framing="streamer_cam">
+                <strong>📷 Webcam Streamer + Juego</strong>
+                <span>Separa tu cara y el juego arriba y abajo</span>
+              </button>
+            </div>
+
+            <div class="control-group hidden" id="secondary-video-group">
+              <label class="section-label">2º Video (Mitad de abajo)</label>
+              <select id="secondary-video-select">
+                <option value="">Selecciona otro video...</option>
+              </select>
+            </div>
+
+            <details class="magic-advanced" style="margin-top:12px;">
+              <summary>🎛 Ajustes finos de cámara, zoom y color (Opcional)</summary>
+              <button class="btn btn-sm btn-cyan btn-block" id="btn-auto-style" style="margin-top:10px;">✨ Auto-Detectar Cámara + Estilo</button>
+              <div class="control-group hidden" id="streamer-cam-group">
+                <div class="row-2">
+                  <button class="btn btn-sm btn-cyan" id="btn-detect-cam">📷 Detectar Webcam</button>
+                  <select id="cam-pos">
+                    <option value="bottom" selected>Cámara Abajo</option>
+                    <option value="top">Cámara Arriba</option>
+                  </select>
+                </div>
+                <div class="chip-row" id="cam-corner-presets">
+                  <button class="chip" data-cx="0.01" data-cy="0.02" data-cw="0.26" data-ch="0.30">Sup-Izq</button>
+                  <button class="chip" data-cx="0.73" data-cy="0.02" data-cw="0.26" data-ch="0.30">Sup-Der</button>
+                  <button class="chip" data-cx="0.01" data-cy="0.68" data-cw="0.26" data-ch="0.30">Inf-Izq</button>
+                  <button class="chip" data-cx="0.73" data-cy="0.68" data-cw="0.26" data-ch="0.30">Inf-Der</button>
+                </div>
+                <div class="row-2">
+                  <div><label class="small muted">Posición X: <span id="val-cam-x">2%</span></label><input type="range" id="cam-x" min="0" max="0.8" step="0.01" value="0.015" /></div>
+                  <div><label class="small muted">Posición Y: <span id="val-cam-y">66%</span></label><input type="range" id="cam-y" min="0" max="0.8" step="0.01" value="0.66" /></div>
+                  <div><label class="small muted">Ancho: <span id="val-cam-w">26%</span></label><input type="range" id="cam-w" min="0.12" max="0.5" step="0.01" value="0.26" /></div>
+                  <div><label class="small muted">Alto: <span id="val-cam-h">32%</span></label><input type="range" id="cam-h" min="0.12" max="0.5" step="0.01" value="0.32" /></div>
+                </div>
+              </div>
+
+              <div class="control-group" id="pan-x-group">
+                <div class="control-head">
+                  <label>Mover encuadre horizontal</label>
+                  <span id="pan-x-val">50%</span>
+                </div>
+                <input type="range" id="pan-x" min="0" max="1" step="0.01" value="0.5" />
+              </div>
+
+              <label class="section-label">Filtros de Color</label>
+              <div class="chip-row" id="color-presets">
+                <button class="chip active" data-b="0" data-c="1" data-s="1">Normal</button>
+                <button class="chip" data-b="0.03" data-c="1.15" data-s="1.35">Color Vivo</button>
+                <button class="chip" data-b="0.02" data-c="1.22" data-s="1.45">Neón</button>
+                <button class="chip" data-b="-0.04" data-c="1.25" data-s="0.9">Cine</button>
+              </div>
+
+              <div class="control-group">
+                <div class="control-head"><label>Brillo</label><span id="val-brightness">0.00</span></div>
+                <input type="range" id="brightness" min="-0.3" max="0.3" step="0.01" value="0" />
+              </div>
+              <div class="control-group">
+                <div class="control-head"><label>Contraste</label><span id="val-contrast">1.00</span></div>
+                <input type="range" id="contrast" min="0.7" max="1.6" step="0.02" value="1" />
+              </div>
+              <div class="control-group">
+                <div class="control-head"><label>Color / Saturación</label><span id="val-saturation">1.00</span></div>
+                <input type="range" id="saturation" min="0.4" max="1.8" step="0.02" value="1" />
+              </div>
+            </details>
+          </div>
+
+          <!-- PANE: TEXT & SUBTITLES -->
+          <div class="insp-pane" id="pane-text">
+            <label class="section-label">Título Arriba del Video (Opcional)</label>
+            <input type="text" id="hook-text" placeholder="Ej: 🔥 ¡MIRA LO QUE PASÓ AQUÍ!" />
+            <div class="row-3">
+              <div>
+                <label class="small muted">Color</label>
+                <input type="color" id="hook-color" value="#FFFFFF" />
+              </div>
+              <div>
+                <label class="small muted">Tamaño</label>
+                <input type="number" id="hook-size" min="28" max="90" value="56" />
+              </div>
+              <label class="toggle-inline">
+                <input type="checkbox" id="hook-bg" checked />
+                <span>Fondo oscuro</span>
+              </label>
+            </div>
+
+            <div class="row-2" style="margin-top:8px;">
+              <div>
+                <label class="section-label" style="margin-top:2px;">Tu Marca (@)</label>
+                <input type="text" id="watermark-text" value="@ViceClipsrs" placeholder="Ej: @TuCanal" />
+              </div>
+              <div>
+                <label class="section-label" style="margin-top:2px;">Tamaño Marca</label>
+                <input type="number" id="watermark-size" min="18" max="56" value="32" />
+              </div>
+            </div>
+
+            <hr class="divider" />
+            <div class="sub-header-row" style="gap:8px; flex-wrap:wrap;">
+              <label class="section-label" style="margin:0;">Subtítulos (Edita o añade lo que falte)</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; width:100%;">
+                <button type="button" class="btn btn-sm btn-primary" style="flex:1;" id="btn-ai-whisper-subs" title="Transcribe el audio automáticamente con IA (~10–20s)">🎙 Generar Subtítulos con IA</button>
+                <button class="btn btn-sm btn-cyan" id="btn-add-sub">+ Añadir frase aquí</button>
+              </div>
+            </div>
+
+            <div class="row-3" style="margin-top:10px;">
+              <div>
+                <label class="small muted">Color</label>
+                <input type="color" id="sub-color" value="#FFE600" />
+              </div>
+              <div>
+                <label class="small muted">Estilo</label>
+                <select id="sub-style">
+                  <option value="outline">Contorno</option>
+                  <option value="box">Caja Oscura</option>
+                </select>
+              </div>
+              <div>
+                <label class="small muted">Tamaño letra</label>
+                <input type="number" id="sub-size" min="48" max="145" value="96" />
+              </div>
+            </div>
+
+            <details class="magic-advanced" style="margin-top:10px; padding:8px 10px;">
+              <summary style="font-size:13px;">📝 Pegar texto largo de golpe (Opcional)</summary>
+              <div class="quick-script-box" style="margin-top:8px; margin-bottom:0;">
+                <textarea id="quick-script-input" rows="2" placeholder="Pega una frase o guion largo aquí..."></textarea>
+                <button class="btn btn-xs btn-secondary" id="btn-split-script">Dividir en subtítulos</button>
+              </div>
+            </details>
+
+            <div id="subtitles-list" class="subtitles-list"></div>
+          </div>
+
+          <!-- PANE: AUDIO & SPEED -->
+          <div class="insp-pane" id="pane-audio">
+            <label class="section-label">Velocidad del Video</label>
+            <div class="chip-row" id="speed-chips">
+              <button class="chip" data-speed="0.75">0.75x</button>
+              <button class="chip active" data-speed="1">Normal (1x)</button>
+              <button class="chip" data-speed="1.15">1.15x</button>
+              <button class="chip" data-speed="1.25">1.25x</button>
+              <button class="chip" data-speed="1.5">1.5x</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-head"><label>Volumen de la voz original</label><span id="val-orig-vol">100%</span></div>
+              <input type="range" id="orig-volume" min="0" max="1.8" step="0.05" value="1" />
+            </div>
+
+            <hr class="divider" />
+            <label class="section-label">Música de Fondo (Opcional)</label>
+            <select id="music-select">
+              <option value="">Sin música adicional</option>
+            </select>
+
+            <label class="btn btn-sm btn-cyan upload-music-btn" style="cursor:pointer;">
+              🎵 Subir tu MP3 / WAV
+              <input type="file" id="music-upload-input" accept=".mp3,.wav,.m4a,.aac,.ogg" hidden />
+            </label>
+
+            <div class="control-group">
+              <div class="control-head"><label>Volumen Música</label><span id="val-music-vol">35%</span></div>
+              <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.35" />
+            </div>
+          </div>
+
+          <!-- PANE: EXPORT -->
+          <div class="insp-pane" id="pane-export">
+            <label class="section-label">Nombre del archivo</label>
+            <input type="text" id="export-clip-name" value="mi_short" placeholder="Nombre del clip" />
+
+            <label class="section-label">Fluidez (FPS)</label>
+            <select id="export-fps">
+              <option value="30" selected>30 FPS (Estándar redes)</option>
+              <option value="60">60 FPS (Ultra fluido)</option>
+            </select>
+
+            <div class="export-summary">
+              <div>Tamaño: <strong>1080 × 1920 (Vertical)</strong></div>
+              <div>Formato: <strong>MP4 listo para subir</strong></div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="btn-export-current">🚀 Renderizar Clip Actual</button>
+            <button class="btn btn-cyan btn-block" id="btn-export-queue">📦 Exportar Toda la Cola (<span id="queue-count-btn">0</span>)</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-editor-save-top" style="margin-top:14px; padding:13px 16px; font-size:15px;">💾 Guardar y Renderizar Clip Editado</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: PUBLISH / READY TO UPLOAD -->
+    <section id="tab-publish" class="tab-panel">
+      <div class="publish-grid">
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap; gap:8px;">
+            <h2>Clips Listos para Subir (9:16)</h2>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="exports-search" placeholder="Buscar por streamer o título..." style="width:220px; padding:6px 10px;" />
+              <button class="btn btn-sm btn-cyan hidden" id="btn-download-all-exports" title="Descargar todos los clips listos">⬇ Descargar Todos</button>
+              <button class="btn btn-sm btn-secondary" id="btn-open-folder">📁 Abrir Carpeta</button>
+            </div>
+          </div>
+          <div id="publish-quota-bar" class="quota-bar-wrap" style="margin-bottom:12px;"></div>
+          <div id="publish-upload-banner" class="magic-upload-status hidden" style="margin-bottom:12px;"></div>
+          <div class="chip-row" id="exports-filter-chips" style="margin-bottom:12px;"></div>
+          <div id="exports-gallery" class="exports-gallery">
+            <div class="empty-state">Aún no has editado clips. Ve a <strong>⚡ 1. Clipear Gratis</strong> para crear tus Shorts en 1080×1920.</div>
+          </div>
+          <div id="publish-sources-box" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap; gap:8px;">
+            <h2>🚀 ¿Listo? Sube tu Short ahora</h2>
+            <span class="badge-cyan">1 Clic</span>
+          </div>
+          <div class="platform-links" style="margin-bottom:10px;">
+            <a class="btn btn-sm btn-pink" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">📱 Subir a TikTok</a>
+            <a class="btn btn-sm btn-secondary" href="https://studio.youtube.com/" target="_blank" rel="noopener">▶ Subir a YouTube Shorts</a>
+            <a class="btn btn-sm btn-cyan" href="https://www.instagram.com/" target="_blank" rel="noopener">📸 Abrir Instagram Reels</a>
+          </div>
+          <details class="magic-advanced">
+            <summary>✨ ¿Necesitas más ideas de títulos y hashtags? (Opcional)</summary>
+            <div style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; align-items:end;">
+              <div>
+                <label class="section-label" style="margin-top:0;">Plataforma</label>
+                <select id="cap-platform">
+                  <option value="tiktok">TikTok</option>
+                  <option value="reels">Instagram Reels</option>
+                  <option value="shorts">YouTube Shorts</option>
+                </select>
+              </div>
+              <div>
+                <label class="section-label" style="margin-top:0;">Estilo del Video</label>
+                <select id="cap-category">
+                  <option value="secretos">Reacción / Momento Viral</option>
+                  <option value="trailer">Directos / Gaming</option>
+                  <option value="teorias">Humor / Anécdota</option>
+                  <option value="mapa">Curiosidades / Info</option>
+                </select>
+              </div>
+              <div>
+                <label class="section-label" style="margin-top:0;">Tema o Streamer</label>
+                <input type="text" id="cap-topic" value="Clip Viral" placeholder="Ej: Ibai, Kai Cenat..." />
+              </div>
+              <button class="btn btn-primary" id="btn-gen-captions">✨ Generar Ideas</button>
+            </div>
+            <div id="captions-output" class="captions-output hidden"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VERTICAL 1080x1920 EDITED CLIP VIEWER MODAL -->
+  <div id="clip-preview-modal" class="modal-backdrop hidden">
+    <div class="clip-modal-card card">
+      <div class="card-header">
+        <div>
+          <h2 id="clip-modal-title" style="font-size:17px;">📱 Vista 1080×1920 (Editado)</h2>
+          <span class="small muted" id="clip-modal-meta">1080×1920 (9:16)</span>
+        </div>
+        <button class="btn-icon" id="btn-close-clip-modal" title="Cerrar">✕</button>
+      </div>
+      <div class="clip-modal-body">
+        <div class="clip-modal-video-wrap">
+          <video id="clip-modal-video" controls autoplay playsinline></video>
+        </div>
+        <div class="clip-modal-side">
+          <label class="section-label" style="margin-top:0;">Título del Short</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="clip-modal-edit-title" style="flex:1; font-weight:700;" />
+            <button type="button" class="btn btn-xs btn-secondary" id="btn-modal-copy-title">📋 Título</button>
+          </div>
+          <label class="section-label">Descripción y Hashtags</label>
+          <div style="display:flex; gap:6px; align-items:flex-start;">
+            <textarea id="clip-modal-edit-desc" rows="5" class="exp-desc-box"></textarea>
+            <button type="button" class="btn btn-xs btn-secondary" id="btn-modal-copy-desc">📋 Desc</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+            <a id="clip-modal-download-btn" class="btn btn-primary btn-block" style="text-align:center;" href="#" download>⬇ Descargar Video Editado (.mp4)</a>
+            <button type="button" class="btn btn-cyan btn-block" id="btn-modal-edit-clip">✏ Editar Clip (Subtítulos / Recorte / Texto)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONATE / SPONSOR MODAL -->
+  <div id="donate-modal" class="modal-backdrop hidden">
+    <div class="modal-card card">
+      <div class="card-header">
+        <h2>💖 Apoyar o Patrocinar ViceClips Studio</h2>
+        <button class="btn-icon" id="btn-close-donate" title="Cerrar">✕</button>
+      </div>
+      <p class="muted" style="line-height:1.5;">
+        <strong>ViceClips Studio</strong> es <strong>100% gratis</strong> para todos. Mantener el servidor de edición con IA cuesta mensualmente; si quieres invitar un café o patrocinar tu marca/canal aquí arriba, puedes hacerlo por cualquiera de estas vías:
+      </p>
+      <div class="donate-options">
+        <div class="donate-box">
+          <strong>☕ Donación Voluntaria</strong>
+          <p class="small muted">Apoya el servidor para mantener ViceClips Studio 100% gratis para todos.</p>
+          <a id="donate-paypal-link" class="btn btn-sm btn-primary btn-block" href="https://paypal.me/SRS71" target="_blank" rel="noopener noreferrer">💖 Donar vía PayPal (SRS71)</a>
+        </div>
+        <div class="donate-box">
+          <strong>🤝 Patrocinar el Proyecto</strong>
+          <p class="small muted">¿Quieres aparecer como patrocinador oficial en la portada? Escríbeme por X (Twitter):</p>
+          <a id="donate-sponsor-link" class="btn btn-sm btn-cyan btn-block" href="https://x.com/SRS71_" target="_blank" rel="noopener noreferrer">𝕏 Twitter / Sponsors (@SRS71_)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM CANCEL EDITING MODAL -->
+  <div id="cancel-edit-modal" class="modal-backdrop hidden">
+    <div class="modal-card card" style="border-color: rgba(255, 71, 87, 0.55);">
+      <div class="card-header">
+        <h2>⚠️ ¿Cancelar la edición en curso?</h2>
+        <button type="button" class="btn-icon" id="btn-close-cancel-modal" title="Cerrar">✕</button>
+      </div>
+      <p class="muted" style="line-height:1.55; margin: 10px 0 18px;">
+        Si cancelas ahora, <strong>se borrará todo lo editado hasta este momento</strong> y volverás a configurar desde cero.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-keep-editing">Seguir Editando</button>
+        <button type="button" class="btn btn-danger-soft" id="btn-confirm-cancel-edit">🗑 Sí, Cancelar y Borrar Todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN ERROR MODAL -->
+  <div id="fullscreen-error-modal" class="modal-backdrop error-fullscreen-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="fs-error-title">
+    <div class="error-fullscreen-card card">
+      <div class="error-fullscreen-icon" aria-hidden="true">❌</div>
+      <div class="error-fullscreen-badge">NO SE PUDO COMPLETAR</div>
+      <h2 id="fs-error-title" class="error-fullscreen-title">No se pudo crear el Short</h2>
+      <p id="fs-error-message" class="error-fullscreen-message"></p>
+      <div class="error-fullscreen-actions">
+        <button type="button" class="btn btn-lg btn-primary" id="btn-close-fs-error">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIG BOTTOM FLOATING PROGRESS BAR -->
+  <div class="job-indicator hidden" id="job-indicator" role="status" aria-live="polite">
+    <div class="job-meta">
+      <span id="job-label">⏳ Procesando...</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span id="job-pct">0%</span>
+        <button type="button" class="btn btn-xs btn-danger-soft hidden" id="btn-dock-cancel-job" title="Cancelar edición en curso">✕ Cancelar</button>
+      </div>
+    </div>
+    <div class="job-bar-track">
+      <div class="job-bar-fill" id="job-bar-fill"></div>
+    </div>
+    <div class="job-eta-line" id="job-eta-line">⏱ Calculando cuánto falta...</div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <footer class="site-footer">
+    <span>⚡ <strong>ViceClips Studio</strong> por <strong>srs71</strong> • Clipper Viral 1080×1920 100% Gratis • Open Source MIT</span>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <button type="button" class="btn btn-xs btn-secondary" onclick="switchTab('home')">🏠 Inicio</button>
+      <button type="button" class="btn btn-xs btn-cyan" onclick="switchTab('explore')">⚡ Clipear Gratis</button>
+      <button type="button" class="btn btn-xs btn-pink" onclick="switchTab('publish')">🎬 Clips Listos</button>
+    </div>
+  </footer>
+  <script src="/static/app.js?v=57"></script>
+</body>
+</html>

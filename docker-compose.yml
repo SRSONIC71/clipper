@@ -1,0 +1,30 @@
+services:
+  gta6-clipper:
+    build: .
+    container_name: gta6-clipper
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ./workspace_data:/app/workspace_data
+      - ./rembg_cache:/root/.rembg
+      - ./whisper_cache:/root/.cache/huggingface
+    environment:
+      - PORT=8765
+      - TZ=America/Mexico_City
+      - PUBLIC_SESSIONS=1
+    mem_limit: 3400m
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.viceclips.rule=Host(`${APP_DOMAIN:-localhost}`)"
+      - "traefik.http.routers.viceclips.entrypoints=websecure"
+      - "traefik.http.routers.viceclips.tls=true"
+      - "traefik.http.routers.viceclips.tls.certresolver=letsencrypt"
+      - "traefik.http.middlewares.vice-ratelimit.ratelimit.average=45"
+      - "traefik.http.middlewares.vice-ratelimit.ratelimit.burst=90"
+      - "traefik.http.middlewares.vice-ratelimit.ratelimit.period=1s"
+      - "traefik.http.middlewares.vice-inflight.inflightreq.amount=30"
+      - "traefik.http.routers.viceclips.middlewares=vice-ratelimit,vice-inflight"
+      - "traefik.http.services.viceclips.loadbalancer.server.port=8765"
