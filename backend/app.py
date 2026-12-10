@@ -567,6 +567,8 @@ def _assert_server_and_user_capacity(ws: SessionPaths, extra_bytes: int = 0) -> 
 @app.middleware("http")
 async def session_isolation_middleware(request: Request, call_next):
     path = request.url.path or "/"
+    if path == "/api/health":
+        return await call_next(request)
     client_ip = _get_client_ip(request)
     ua = (request.headers.get("user-agent") or "").strip()
 
@@ -955,17 +957,15 @@ def serve_sitemap(request: Request) -> Response:
 
 @app.get("/api/health")
 def health() -> Dict[str, Any]:
-    ws = _get_ws()
     payload: Dict[str, Any] = {
         "ok": True,
         "maintenance": _is_maintenance_active(),
         "public_sessions": PUBLIC_SESSIONS,
     }
     if not PUBLIC_SESSIONS:
+        ws = _get_ws()
         payload["ffmpeg"] = get_ffmpeg_exe()
         payload["exports_dir"] = str(ws.exports_dir)
-    else:
-        payload["session"] = ws.sid[:8]
     return payload
 
 
