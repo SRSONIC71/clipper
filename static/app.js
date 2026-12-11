@@ -277,6 +277,9 @@ function switchTab(tabName) {
 
 function switchCreatorMode(mode = "upload") {
   const isDiscover = mode === "discover";
+  if (document.activeElement && document.activeElement.classList?.contains("creator-mode-tab")) {
+    document.activeElement.blur();
+  }
   $$("#creator-mode-tabs .creator-mode-tab").forEach((btn) => {
     const active = btn.dataset.creatorMode === mode;
     btn.classList.toggle("active", active);
@@ -305,7 +308,7 @@ function renderQuotaAndServerHealth(quota, serverHealth) {
     if (sh.saturated && sh.message) {
       banner.className = `server-banner${sh.overloaded ? " is-overloaded" : ""}`;
       banner.innerHTML = `<span>${esc(sh.message)}</span><button type="button" class="btn btn-xs btn-secondary" id="btn-refresh-server-health">🔄 Actualizar estado</button>`;
-      $("#btn-refresh-server-health")?.addEventListener("click", () => refreshLibrary());
+      $("#btn-refresh-server-health")?.addEventListener("click", () => refreshLibrary(true));
     } else {
       banner.className = "server-banner hidden";
       banner.innerHTML = "";
@@ -346,7 +349,7 @@ function renderQuotaAndServerHealth(quota, serverHealth) {
 }
 
 // ---------------- LIBRARY & EXPLORE ----------------
-async function refreshLibrary() {
+async function refreshLibrary(showToast = false) {
   try {
     const data = await api("/api/library");
     state.sources = data.sources || [];
@@ -363,6 +366,7 @@ async function refreshLibrary() {
     if (!state.activeVideo && state.sources.length > 0) {
       loadVideoIntoEditor(state.sources[0], false);
     }
+    if (showToast === true) toast("🔄 Estado y biblioteca actualizados");
   } catch (err) {
     toast(err.message, true);
   }
@@ -835,7 +839,7 @@ function renderClipCardsInto(box, items) {
       (it, idx) => `
       <div class="kt-card">
         <div class="kt-thumb">
-          ${it.thumbnail ? `<img src="${safeUrl(it.thumbnail)}" alt="" loading="lazy" />` : `<div style="display:grid;place-items:center;height:100%;color:var(--muted);">🎬</div>`}
+          ${it.thumbnail ? `<img src="${safeUrl(it.thumbnail)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : `<div style="display:grid;place-items:center;height:100%;color:var(--muted);">🎬</div>`}
           <span class="kt-plat ${it.is_live ? "is-live" : (it.platform === "twitch" ? "is-twitch" : "is-kick")}">${it.is_live ? "🔴 EN VIVO" : `${esc(it.platform)}${it.is_vod ? " VOD" : ""}`}</span>
           ${it.duration ? `<span class="yt-dur">${fmtTime(it.duration)}</span>` : ""}
         </div>
@@ -3036,11 +3040,14 @@ function bindEvents() {
   $("#url-import-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const u = $("#direct-url-input")?.value.trim();
-    if (u && isYoutubeUrl(u)) {
+    if (!u) {
+      return toast("Pega un enlace de Twitch, Kick o TikTok primero.", true);
+    }
+    if (isYoutubeUrl(u)) {
       return toast("Los enlaces de YouTube están desactivados. Sube tu .mp4 (hasta 2 GB) o pega un link de Twitch, Kick o TikTok.", true);
     }
     const q = $("#direct-url-quality")?.value || "1080";
-    if (u) startYoutubeDownload(u, "Enlace directo", q, false);
+    startYoutubeDownload(u, "Enlace directo", q, false);
   });
 
   $("#btn-capture-streams")?.addEventListener("click", async () => {
@@ -3141,7 +3148,7 @@ function bindEvents() {
       toast(`Estilo aplicado: ${btn.textContent.trim()}`);
     });
   });
-  $("#btn-refresh-lib").addEventListener("click", refreshLibrary);
+  $("#btn-refresh-lib").addEventListener("click", () => refreshLibrary(true));
 
   // Preview switch
   $$(".seg-btn").forEach((btn) => {
@@ -3652,7 +3659,7 @@ function bindEvents() {
   $("#btn-open-folder").addEventListener("click", async () => {
     const res = await api("/api/open-exports-folder", { method: "POST" });
     if (!res.path) {
-      toast("💾 En la web pública usa '⬇ Descargar Todos' o 'Descargar Video' en cada clip.");
+      toast("💾 En la web pública usa '⬇ Descargar Video (.mp4)' en cada clip para guardarlo en tu equipo.");
     }
   });
 

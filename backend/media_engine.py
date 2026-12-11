@@ -20,7 +20,7 @@ import imageio_ffmpeg
 def validate_public_http_url(url: str) -> str:
     """Validate that a user-supplied URL uses http/https and never targets loopback/private/metadata IPs (anti-SSRF)."""
     clean = (url or "").strip()
-    if not clean or len(clean) > 1000 or clean.startswith("-"):
+    if not clean or len(clean) > 4096 or clean.startswith("-"):
         raise ValueError("URL inválida")
     parsed = urlparse(clean)
     if parsed.scheme.lower() not in {"http", "https"} or not parsed.hostname:
@@ -535,18 +535,20 @@ def resolve_kick_channel_live(channel_slug: str, include_duration: bool = False)
         if not isinstance(v, dict):
             continue
         src = str(v.get("source") or "").strip()
-        if not src:
+        uuid_str = str((v.get("video") or {}).get("uuid") or v.get("uuid") or "").strip()
+        vod_target = src or (f"https://kick.com/{slug}/videos/{uuid_str}" if uuid_str else "")
+        if not vod_target:
             continue
         v_live = bool(v.get("is_live") or (v.get("livestream") or {}).get("is_live"))
         if v_live and not live_vod_m3u8:
-            live_vod_m3u8 = src
+            live_vod_m3u8 = vod_target
             if not live_title:
                 live_title = str(v.get("session_title") or f"Directo de {slug}")
             if not thumb_url:
                 tobj = v.get("thumbnail")
                 thumb_url = tobj.get("src", "") if isinstance(tobj, dict) else str(tobj or "")
         if not latest_vod_m3u8:
-            latest_vod_m3u8 = src
+            latest_vod_m3u8 = vod_target
             latest_vod_title = str(v.get("session_title") or f"Repetición de {slug}")
             dms = float(v.get("duration") or 0)
             latest_vod_dur = round(dms / 1000.0, 1) if dms > 10000 else dms
@@ -557,26 +559,42 @@ def resolve_kick_channel_live(channel_slug: str, include_duration: bool = False)
     # Sometimes Kick attaches the active live video slightly after stream start without the nested flag on /videos
     if is_live and not live_vod_m3u8 and rows and isinstance(rows[0], dict):
         first_src = str(rows[0].get("source") or "").strip()
+        first_uuid = str((rows[0].get("video") or {}).get("uuid") or rows[0].get("uuid") or "").strip()
+        first_target = first_src or (f"https://kick.com/{slug}/videos/{first_uuid}" if first_uuid else "")
         first_dur = float(rows[0].get("duration") or 0)
-        if first_src and first_dur <= 0:
-            live_vod_m3u8 = first_src
+        if first_target and first_dur <= 0:
+            live_vod_m3u8 = first_target
 
     aired_dur = 0.0
     if include_duration and live_vod_m3u8:
         try:
-            master_txt = urllib.request.urlopen(
-                urllib.request.Request(live_vod_m3u8, headers={"User-Agent": _KICK_HEADERS["User-Agent"]}),
-                timeout=8,
-            ).read().decode("utf-8", errors="replace")
-            media_u = _pick_hls_variant_url(live_vod_m3u8, master_txt)
-            media_txt = urllib.request.urlopen(
-                urllib.request.Request(media_u, headers={"User-Agent": _KICK_HEADERS["User-Agent"]}),
-                timeout=8,
-            ).read().decode("utf-8", errors="replace")
-            aired_dur = round(
-                sum(float(ln.split(":", 1)[1].split(",", 1)[0]) for ln in media_txt.splitlines() if ln.startswith("#EXTINF:")),
-                1,
-            )
+            manifest_u = live_vod_m3u8
+            if ".m3u8" not in manifest_u.lower():
+                r_yt = subprocess.run(
+                    ["yt-dlp", "-g", "-f", "best[height<=720]/best", "--no-playlist", "--", manifest_u],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=14,
+                )
+                lns = [ln.strip() for ln in (r_yt.stdout or "").splitlines() if ln.strip().startswith("http")]
+                if lns:
+                    manifest_u = validate_public_http_url(lns[0])
+            if ".m3u8" in manifest_u.lower():
+                master_txt = urllib.request.urlopen(
+                    urllib.request.Request(manifest_u, headers={"User-Agent": _KICK_HEADERS["User-Agent"]}),
+                    timeout=8,
+                ).read().decode("utf-8", errors="replace")
+                media_u = _pick_hls_variant_url(manifest_u, master_txt)
+                media_txt = urllib.request.urlopen(
+                    urllib.request.Request(media_u, headers={"User-Agent": _KICK_HEADERS["User-Agent"]}),
+                    timeout=8,
+                ).read().decode("utf-8", errors="replace")
+                aired_dur = round(
+                    sum(float(ln.split(":", 1)[1].split(",", 1)[0]) for ln in media_txt.splitlines() if ln.startswith("#EXTINF:")),
+                    1,
+                )
         except Exception:
             aired_dur = 0.0
 
@@ -690,16 +708,21 @@ def fetch_kick_videos(
             rows = raw if isinstance(raw, list) else (raw.get("data") or [])
             for v in rows:
                 vid = str(v.get("id") or "")
-                uuid_str = str((v.get("video") or {}).get("uuid") or v.get("uuid") or vid)
+                uuid_str = str((v.get("video") or {}).get("uuid") or v.get("uuid") or "").strip()
                 src_m3u8 = str(v.get("source") or "").strip()
-                if not src_m3u8 or vid in seen:
+                is_live_row = bool(v.get("is_live") or (v.get("livestream") or {}).get("is_live"))
+                vod_target = (
+                    f"https://kick.com/{ch}"
+                    if is_live_row
+                    else (src_m3u8 or (f"https://kick.com/{ch}/videos/{uuid_str}" if uuid_str else ""))
+                )
+                if not vod_target or vid in seen:
                     continue
                 seen.add(vid)
                 dur_ms = float(v.get("duration") or 0)
                 dur_sec = round(dur_ms / 1000.0, 1) if dur_ms > 10000 else dur_ms
                 thumb_obj = v.get("thumbnail")
                 thumb_url = thumb_obj.get("src", "") if isinstance(thumb_obj, dict) else str(thumb_obj or "")
-                is_live_row = bool(v.get("is_live") or (v.get("livestream") or {}).get("is_live"))
                 items.append(
                     {
                         "id": vid,
@@ -707,7 +730,7 @@ def fetch_kick_videos(
                         "is_vod": True,
                         "is_live": is_live_row,
                         "title": str(v.get("session_title") or f"Repetición de {ch}"),
-                        "url": (f"https://kick.com/{ch}" if is_live_row else src_m3u8),
+                        "url": vod_target,
                         "webpage_url": (f"https://kick.com/{ch}" if is_live_row else f"https://kick.com/{ch}/videos/{uuid_str}"),
                         "thumbnail": thumb_url,
                         "duration": dur_sec,
@@ -815,11 +838,12 @@ def _resolve_vod_hls_url(
         vod_title = str(ch_info.get("title") or f"Directo de {ch_live_slug}")
         if ch_info.get("is_live"):
             is_active_live = True
+            fallback_playback = str(ch_info.get("playback_url") or "").strip()
             live_m3u8 = str(ch_info.get("live_vod_m3u8") or "").strip()
             if live_m3u8:
                 safe_url = validate_public_http_url(live_m3u8)
-            elif ch_info.get("playback_url"):
-                return "", vod_title, True, validate_public_http_url(str(ch_info["playback_url"]))
+            elif fallback_playback:
+                return "", vod_title, True, validate_public_http_url(fallback_playback)
             else:
                 raise RuntimeError(f"{ch_live_slug} está en directo pero su transmisión es privada o no accesible.")
         else:
@@ -866,6 +890,8 @@ def _resolve_vod_hls_url(
             res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=25)
             lines = [ln.strip() for ln in (res.stdout or "").splitlines() if ln.strip().startswith("http")]
             if not lines:
+                if is_active_live and fallback_playback:
+                    return "", vod_title, True, validate_public_http_url(fallback_playback)
                 raise RuntimeError("No se pudo abrir la repetición del stream (revisa que el VOD siga público).")
             safe_url = validate_public_http_url(lines[0])
 

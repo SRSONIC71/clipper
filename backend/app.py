@@ -533,7 +533,7 @@ def _get_server_health() -> Dict[str, Any]:
     if overloaded:
         msg = f"🚨 Servidor saturado ahora mismo ({busy_jobs} procesos pesados activos, RAM {mem_used_pct:.0f}%, disco {disk_used_pct:.0f}%). Espera 1–2 minutos antes de crear más clips."
     elif saturated:
-        msg = f"⏳ Servidor con alta demanda ({busy_jobs} ediciones activas). Tu clip puede tardar un poco más de lo normal."
+        msg = f"⏳ Servidor con alta carga ({busy_jobs} en cola, RAM {mem_used_pct:.0f}%). Tu clip puede tardar un poco más de lo normal."
 
     return {
         "busy_jobs": busy_jobs,
