@@ -10,7 +10,14 @@ echo ============================================================
 echo.
 
 set "PY_CMD="
-where py >nul 2>nul && (py -3 --version >nul 2>nul && set "PY_CMD=py -3")
+where py >nul 2>nul && (
+  for %%V in (3.12 3.13 3.11 3.10) do (
+    if "%PY_CMD%"=="" (
+      py -%%V --version >nul 2>nul && set "PY_CMD=py -%%V"
+    )
+  )
+  if "%PY_CMD%"=="" (py -3 --version >nul 2>nul && set "PY_CMD=py -3")
+)
 if "%PY_CMD%"=="" (
   where python >nul 2>nul && (python -c "import sys; assert sys.version_info >= (3,10)" >nul 2>nul && set "PY_CMD=python")
 )
@@ -22,7 +29,8 @@ if "%PY_CMD%"=="" (
     echo [+] Instalando Python 3.12 automaticamente con winget...
     winget install --id Python.Python.3.12 -e --accept-source-agreements --accept-package-agreements
     set "PATH=%LOCALAPPDATA%\Programs\Python\Python312\;%LOCALAPPDATA%\Programs\Python\Python312\Scripts\;%PATH%"
-    where py >nul 2>nul && set "PY_CMD=py -3"
+    where py >nul 2>nul && set "PY_CMD=py -3.12"
+    if "%PY_CMD%"=="" where py >nul 2>nul && set "PY_CMD=py -3"
     if "%PY_CMD%"=="" where python >nul 2>nul && set "PY_CMD=python"
   )
 )
@@ -36,18 +44,23 @@ if "%PY_CMD%"=="" (
 )
 
 if not exist ".venv\Scripts\python.exe" (
-  echo [1/2] Creando entorno limpio .venv ^(solo ocurre la primera vez^)...
+  echo [1/2] Creando entorno limpio .venv con %PY_CMD% ^(solo ocurre la primera vez^)...
   %PY_CMD% -m venv .venv
   if errorlevel 1 (
     echo [X] Error creando .venv.
     pause
     exit /b 1
   )
-  echo [2/2] Instalando dependencias de video e IA ^(espera 1-2 min^)...
+)
+
+".venv\Scripts\python.exe" -c "import fastapi, uvicorn, cv2, PIL, faster_whisper, yt_dlp" >nul 2>nul
+if errorlevel 1 (
+  echo [2/2] Instalando o completando dependencias de video e IA ^(espera 1-2 min^)...
   ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul 2>nul
   ".venv\Scripts\python.exe" -m pip install -r requirements.txt
   if errorlevel 1 (
-    echo [X] No se pudieron instalar todas las dependencias. Revisa tu conexion a internet.
+    echo [X] No se pudieron instalar todas las dependencias.
+    echo     Si usas Windows x64, asegurate de tener Python 3.12 ^(64-bit^): https://www.python.org/downloads/
     pause
     exit /b 1
   )

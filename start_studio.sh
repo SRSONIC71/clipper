@@ -11,19 +11,25 @@ echo ""
 
 PY_BIN="${PYTHON:-}"
 if [ -z "$PY_BIN" ]; then
-  if command -v python3 >/dev/null 2>&1; then
-    PY_BIN="python3"
-  elif command -v python >/dev/null 2>&1; then
-    PY_BIN="python"
-  else
-    echo "[X] Instala Python 3.10+ primero (https://www.python.org/downloads/)."
-    exit 1
-  fi
+  for cand in python3.12 python3.13 python3.11 python3.10 python3 python; do
+    if command -v "$cand" >/dev/null 2>&1; then
+      PY_BIN="$cand"
+      break
+    fi
+  done
+fi
+
+if [ -z "$PY_BIN" ]; then
+  echo "[X] Instala Python 3.10+ primero (https://www.python.org/downloads/)."
+  exit 1
 fi
 
 if [ ! -x ".venv/bin/python" ]; then
-  echo "[1/2] Creando entorno virtual .venv (solo la primera vez)..."
+  echo "[1/2] Creando entorno virtual .venv con $PY_BIN (solo la primera vez)..."
   "$PY_BIN" -m venv .venv
+fi
+
+if ! .venv/bin/python -c "import fastapi, uvicorn, cv2, PIL, faster_whisper, yt_dlp" >/dev/null 2>&1; then
   echo "[2/2] Instalando dependencias..."
   .venv/bin/python -m pip install --upgrade pip >/dev/null
   .venv/bin/python -m pip install -r requirements.txt
