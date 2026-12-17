@@ -2444,43 +2444,53 @@ def open_exports_folder() -> Dict[str, Any]:
 
 @app.post("/api/captions/generate")
 def generate_captions(req: CaptionRequest) -> Dict[str, Any]:
-    hook = req.hook_text.strip() or f"¿Viste esto en {req.topic}?"
+    topic = req.topic.strip() or "este directo"
+    hook = req.hook_text.strip() or f"¿Viste este clip de {topic}?"
     cat = req.category.lower()
+    is_gta = any(k in f"{topic} {hook}".lower() for k in ("gta", "vice city", "rockstar", "leonida"))
+    tag_slug = re.sub(r"[^a-zA-Z0-9]", "", topic) or "Stream"
 
     titles_by_cat = {
         "secretos": [
-            f"¡Nadie notó este detalle oculto en {req.topic}! 🤯",
-            f"El secreto de {req.topic} que Rockstar escondió a plena vista 👀",
-            f"¿Te fijaste en esto en {req.topic}? Nivel de detalle absurdo 🔥",
+            f"¡Nadie notó este momento con {topic}! 🤯",
+            f"Lo que acaba de pasar con {topic} no tiene sentido 👀",
+            f"¿Te fijaste en la reacción de {topic}? 🔥",
         ],
         "trailer": [
-            f"Análisis frame a frame de {req.topic} 🎬🔥",
-            f"Esto confirma TODO lo que queríamos ver en {req.topic} 🚨",
-            f"El momento más brutal de {req.topic} en Vice City 🌴",
+            f"¡{topic} la rompió por completo aquí! 🚨🔥",
+            f"El clip más épico de {topic} en directo 🎬",
+            f"Todos hablando de este momento de {topic} 💥",
         ],
         "mapa": [
-            f"Así de gigantesco será el mapa de {req.topic} / Leonida 🗺️",
-            f"Comparando Vice City de GTA VC vs {req.topic} 🌴✨",
-            f"Lugares reales de Miami que llegan a {req.topic} 🏖️",
+            f"¡No me esperaba este giro de {topic}! 😂🔥",
+            f"Momento surrealista en el stream de {topic} 💀",
+            f"{topic} no pudo aguantar la risa aquí 😭",
         ],
         "teorias": [
-            f"La teoría más loca sobre Jason y Lucia en {req.topic} 🤯",
-            f"¿Qué está pasando realmente en esta escena de {req.topic}? 👀",
-            f"Este detalle cambiaría toda la historia de {req.topic} 🔥",
+            f"¡{topic} dijo lo que nadie se atrevía! 🎙️🔥",
+            f"¿Tú qué opinas de lo que dijo {topic}? 👀",
+            f"Esta frase de {topic} se va a hacer viral 💬",
         ],
     }
     base_titles = titles_by_cat.get(cat, titles_by_cat["secretos"])
 
-    hashtag_sets = {
-        "tiktok": "#GTA6 #GTAVI #GrandTheftAuto6 #ViceCity #RockstarGames #Gaming #GTA6Clips #Videojuegos #FYP #ParaTi",
-        "reels": "#GTA6 #GTAVI #GrandTheftAutoVI #RockstarGames #ViceCity #GamingReels #PS5 #XboxSeriesX #GamerEspañol",
-        "shorts": "#GTA6 #GTAVI #Shorts #RockstarGames #GrandTheftAuto6 #ViceCity #Gaming",
-    }
+    if is_gta:
+        hashtag_sets = {
+            "tiktok": f"#GTA6 #GTAVI #{tag_slug} #ViceCity #RockstarGames #Gaming #FYP #ParaTi",
+            "reels": f"#GTA6 #GTAVI #{tag_slug} #RockstarGames #GamingReels #GamerEspañol",
+            "shorts": f"#GTA6 #GTAVI #{tag_slug} #Shorts #Gaming",
+        }
+    else:
+        hashtag_sets = {
+            "tiktok": f"#{tag_slug} #Clips #Twitch #Kick #Directos #Viral #Streamers #ParaTi #FYP",
+            "reels": f"#{tag_slug} #ClipsVirales #ReelsGaming #StreamEspañol #Kick #Twitch",
+            "shorts": f"#{tag_slug} #Shorts #Clips #Twitch #Kick #Streaming #Viral",
+        }
     tags = hashtag_sets.get(req.platform.lower(), hashtag_sets["tiktok"])
 
     descriptions = [
-        f"{hook}\n\nEl nivel de detalle que está metiendo Rockstar Games en Vice City / Leonida no tiene sentido. ¿Qué opinas tú? Te leo en comentarios 👇\n\n{tags}",
-        f"{base_titles[0]}\n\nGuarda este clip y compártelo con tu amigo que lleva años esperando GTA VI 🔥\n\n{tags}",
+        f"{hook}\n\nMomentazo de {topic} que todo el chat estuvo comentando. ¿Qué opinas tú? Te leo 👇\n\n{tags}",
+        f"{base_titles[0]}\n\nGuarda este clip y mándaselo a tu amigo para que lo vea 🔥\n\n{tags}",
     ]
 
     return {

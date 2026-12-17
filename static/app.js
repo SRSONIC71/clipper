@@ -933,7 +933,7 @@ async function loadHomeShowcaseExamples() {
       .map(
         (it, sIdx) => `
         <div class="showcase-card">
-          <video class="showcase-video" data-showcase-modal="${sIdx}" controls preload="metadata" playsinline ${it.cover_url ? `poster="${safeUrl(it.cover_url)}"` : ""} src="${safeUrl(it.url)}" title="Clic para abrir en vista vertical 9:16"></video>
+          <video class="showcase-video" data-showcase-modal="${sIdx}" controls preload="none" playsinline ${it.cover_url ? `poster="${safeUrl(it.cover_url)}"` : ""} src="${safeUrl(it.url)}" title="Clic para abrir en vista vertical 9:16"></video>
           <div style="padding:10px; display:flex; flex-direction:column; gap:8px; flex:1;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <span class="badge-pink" style="font-size:11px;">${esc(it.streamer_name || "Streamer")} • 9:16</span>
@@ -941,8 +941,8 @@ async function loadHomeShowcaseExamples() {
             </div>
             <div class="small" style="font-weight:700; line-height:1.35;">${esc(it.title)}</div>
             <div style="display:flex; gap:6px; margin-top:auto;">
-              <button type="button" class="btn btn-xs btn-secondary" data-showcase-modal="${sIdx}">📱 Ver 9:16</button>
-              ${it.streamer_name ? `<button type="button" class="btn btn-xs btn-cyan" style="flex:1;" data-showcase-try="${esc(it.streamer_name)}">⚡ Clipear de ${esc(it.streamer_name)}</button>` : ""}
+              <button type="button" class="btn btn-xs btn-secondary" data-showcase-modal="${sIdx}" style="white-space:nowrap;">📱 Ver 9:16</button>
+              ${it.streamer_name ? `<button type="button" class="btn btn-xs btn-cyan" style="flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" data-showcase-try="${esc(it.streamer_name)}">⚡ Clips ${esc(it.streamer_name)}</button>` : ""}
             </div>
           </div>
         </div>`
@@ -2732,8 +2732,15 @@ function bindEvents() {
     if (e.target === $("#fullscreen-error-modal")) closeFullscreenError();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && $("#fullscreen-error-modal") && !$("#fullscreen-error-modal").classList.contains("hidden")) {
+    if (e.key !== "Escape") return;
+    if ($("#fullscreen-error-modal") && !$("#fullscreen-error-modal").classList.contains("hidden")) {
       closeFullscreenError();
+    }
+    if ($("#clip-preview-modal") && !$("#clip-preview-modal").classList.contains("hidden")) {
+      closeClipPreviewModal();
+    }
+    if ($("#cancel-edit-modal") && !$("#cancel-edit-modal").classList.contains("hidden")) {
+      closeCancelEditModal();
     }
   });
 
@@ -4312,9 +4319,11 @@ initNleStudioBindings();
 renderSubtitlesList();
 refreshLibrary();
 loadHomeShowcaseExamples();
-loadFeaturedIntoKickTwitch();
-refreshFacesBank();
-loadAutopilotStatus(true);
+setTimeout(() => {
+  loadFeaturedIntoKickTwitch();
+  refreshFacesBank();
+  loadAutopilotStatus(true);
+}, 700);
 checkMaintenanceHeartbeat();
 setInterval(checkMaintenanceHeartbeat, 15000);
 document.addEventListener("visibilitychange", () => {
